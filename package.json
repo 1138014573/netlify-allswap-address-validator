@@ -1,0 +1,13 @@
+{
+  "name": "netlify-allswap-address-validator",
+  "version": "1.0.0",
+  "description": "MIT Netlify Build Extension validating hardcoded crypto donation and payout addresses in CI builds.",
+  "license": "MIT",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test tests/validator.test.js"
+  },
+  "dependencies": {
+    "@netlify/sdk": "^5.0.0"
+  }
+}

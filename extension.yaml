@@ -1,0 +1,9 @@
+config:
+  slug: allswap-address-validator
+  name: AllSwap Crypto Address Validator
+  description: Validates hardcoded cryptocurrency donation and payout addresses during Netlify CI builds to catch truncated or malformed addresses before deploy.
+  scopes:
+    site:
+      - read
+    user:
+      - read

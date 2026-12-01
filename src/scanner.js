@@ -1,5 +1,5 @@
-const fs = require('node:fs');
-const path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 const ADDRESS_PATTERNS = [
   { chain: 'bitcoin_bech32', regex: /\bbc1[ac-hj-np-z02-9]{11,71}\b/g, memoRecommended: false },
@@ -10,7 +10,7 @@ const ADDRESS_PATTERNS = [
 
 const SUSPICIOUS_TRUNCATED_EVM = /\b0x[a-fA-F0-9]{6,39}\b/g;
 
-function scanTextForAddresses(content, filePath = 'inline') {
+export function scanTextForAddresses(content, filePath = 'inline') {
   const findings = [];
   for (const rule of ADDRESS_PATTERNS) {
     const matches = content.match(rule.regex) || [];
@@ -26,7 +26,6 @@ function scanTextForAddresses(content, filePath = 'inline') {
 
   const truncated = content.match(SUSPICIOUS_TRUNCATED_EVM) || [];
   for (const candidate of truncated) {
-    // Ignore short hex literals like 0x1a2b3c (<= 10 chars) commonly used in CSS/JS
     if (candidate.length >= 16) {
       findings.push({
         file: filePath,
@@ -39,7 +38,7 @@ function scanTextForAddresses(content, filePath = 'inline') {
   return findings;
 }
 
-function scanDirectory(dirPath, exts = new Set(['.html', '.js', '.json', '.md', '.txt'])) {
+export function scanDirectory(dirPath, exts = new Set(['.html', '.js', '.json', '.md', '.txt'])) {
   if (!fs.existsSync(dirPath)) return [];
   const results = [];
   for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
@@ -53,8 +52,3 @@ function scanDirectory(dirPath, exts = new Set(['.html', '.js', '.json', '.md', 
   }
   return results;
 }
-
-module.exports = {
-  scanTextForAddresses,
-  scanDirectory
-};

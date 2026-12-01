@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "MIT Netlify Build Extension validating hardcoded crypto donation and payout addresses in CI builds.",
   "license": "MIT",
+  "type": "module",
   "main": "src/index.js",
   "scripts": {
     "build": "netlify-extension build",

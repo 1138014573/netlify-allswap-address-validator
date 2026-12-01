@@ -1,5 +1,5 @@
-const { NetlifyExtension } = require('@netlify/sdk');
-const { scanDirectory } = require('./scanner');
+import { NetlifyExtension } from '@netlify/sdk';
+import { scanDirectory } from './scanner.js';
 
 const extension = new NetlifyExtension();
 
@@ -21,4 +21,4 @@ extension.addBuildEventHandler('onPostBuild', ({ constants, utils }) => {
   }
 });
 
-module.exports = { extension };
+export { extension };

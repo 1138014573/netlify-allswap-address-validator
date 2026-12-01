@@ -1,6 +1,6 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { scanTextForAddresses } = require('../src/scanner');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { scanTextForAddresses } from '../src/scanner.js';
 
 test('detects valid EVM and Bitcoin Bech32 donation addresses', () => {
   const html = 'Donate: 0x71C7656EC7ab88b098defB751B7401B5f6d8976F or bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq';

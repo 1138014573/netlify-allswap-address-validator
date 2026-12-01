@@ -1,3 +1,9 @@
 [build]
   command = "npm run build"
-  publish = ".ntli/site"
+  publish = ".ntli/site/static"
+
+[functions]
+  directory = "src/endpoints"
+
+[[plugins]]
+  package = "@netlify/netlify-plugin-netlify-extension"

@@ -10,5 +10,8 @@
   },
   "dependencies": {
     "@netlify/sdk": "^5.0.0"
+  },
+  "devDependencies": {
+    "@netlify/netlify-plugin-netlify-extension": "^1.2.3"
   }
 }
